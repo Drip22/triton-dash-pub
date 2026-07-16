@@ -1,0 +1,18 @@
+# Secrets / local data (NEVER commit)
+# .env holds the SAM API key; *.db holds the Discord webhook + all pipeline data
+.env
+*.db
+*.db.bak*
+.backups/
+
+# Generated / heavy
+venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+logs/
+
+# Local tooling / OS
+.claude/
+.DS_Store

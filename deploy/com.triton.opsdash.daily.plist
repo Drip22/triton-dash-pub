@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Triton Ops Dash — daily autonomous run.
+  Prereq:    build the TCC-scoped runner (see deploy/triton_runner.c) and grant
+             it Full Disk Access — bash-under-launchd cannot read ~/Desktop:
+               cc -O2 -o ~/Library/TritonOps/triton-runner deploy/triton_runner.c
+  Install:   cp deploy/com.triton.opsdash.daily.plist ~/Library/LaunchAgents/
+             launchctl load ~/Library/LaunchAgents/com.triton.opsdash.daily.plist
+  Run now:   launchctl start com.triton.opsdash.daily
+  Disable:   launchctl unload ~/Library/LaunchAgents/com.triton.opsdash.daily.plist
+  Runs scan(+backfill) -> amendment watch -> award poll -> DQ cleanup at 07:00 local.
+  If the Mac is asleep at 07:00, launchd runs it on the next wake.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.triton.opsdash.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOURUSER/Library/TritonOps/triton-runner</string>
+    <string>/path/to/triton-platform/run_daily.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>7</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/path/to/triton-platform/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/triton-platform/logs/launchd.err.log</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

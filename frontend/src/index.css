@@ -1,0 +1,48 @@
+/* Geist + Geist Mono — the ledger typefaces. Geist for UI, Geist Mono for every
+   number, date, money amount, NAICS, solicitation #, count. Must precede the
+   Tailwind import (CSS requires @import rules before all other rules). */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@200..800&family=Geist+Mono:wght@400..700&display=swap");
+@import "tailwindcss";
+
+/* ── Monochrome-ledger design tokens ──────────────────────────────────────────
+   Surfaces, warm-ink scale, hairlines, and the single amber accent. Exposed as
+   Tailwind v4 @theme variables so pages can use bg-paper / text-ink / border-ink
+   / font-mono etc. Hairline alphas are applied via Tailwind opacity modifiers
+   (border-ink/8, border-ink/16, border-ink/22, border-ink/10). */
+@theme {
+  /* Surfaces */
+  --color-paper: #0A0A09;   /* page background */
+  --color-panel: #0F0F0E;   /* grouping wells / cards */
+
+  /* Warm-ink scale (primary → zero-state) */
+  --color-ink: #ECEAE4;         /* primary text */
+  --color-ink-mute: #B7B4AC;    /* muted */
+  --color-ink-dim: #8F8C84;     /* dim (labels, secondary numerals) */
+  --color-ink-faint: #6E6B64;   /* faint (captions, mono timestamps) */
+  --color-ink-ghost: #55524B;   /* ghost (empty-state text, decorative icons) */
+  --color-ink-zero: #403E38;    /* zero-state numerals */
+
+  /* Accent — urgency only (amber). ink-on-amber uses accent-ink. */
+  --color-accent: #E8B33C;
+  --color-accent-ink: #171102;  /* near-black text on filled amber */
+
+  /* Danger tint — site-visit / RSVP-passed warnings (red-tinted hairline box) */
+  --color-danger: #C4574A;      /* hairline border tone (used at low alpha) */
+  --color-danger-ink: #D98A7F;  /* warning text */
+
+  /* Type */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2925; border-radius: 4px; }

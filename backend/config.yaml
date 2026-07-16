@@ -1,0 +1,39 @@
+# ============================================================
+# SCAN CONFIG — which SAM.gov opportunities the daily scan pulls
+# ============================================================
+# CALL MATH: calls = NAICS x notice_types x max(states,1).
+# states: [] (nationwide) costs the SAME as a single state but returns more.
+# Pre-Active personal SAM keys are limited to ~10 calls/day; entity-registered
+# keys get 1,000/day. Size your NAICS list accordingly.
+
+# NAICS codes to scan. These are EXAMPLES — replace with your own target codes.
+naics_codes:
+  - 561720  # Janitorial services
+  - 561730  # Landscaping services
+  - 238320  # Painting and wall covering
+
+# SBA = total small business set-asides only. Empty string scans everything.
+set_aside: SBA
+
+# Two-letter state codes to filter place of performance; [] = nationwide.
+states: []
+
+# How far back to look for postings, in days.
+posted_days_back: 14
+
+notice_types:
+  - o   # Solicitation
+  - k   # Combined Synopsis/Solicitation
+
+# Opportunities closing sooner than this many days out are skipped.
+min_response_days: 10
+
+# Estimated award size band worth bidding (used for filtering/grading).
+min_award: 15000
+max_award: 150000
+
+output_dir: output
+
+# Optional OCONUS (overseas) supply lane: countries + the NAICS to scan there.
+oconus_countries: []
+oconus_naics_codes: []
